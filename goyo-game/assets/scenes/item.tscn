@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsdd3vb1n3kpl"]
+
+[ext_resource type="Script" uid="uid://wienaplerh6p" path="res://assets/scenes/scripts/item.gd" id="1_k21gg"]
+[ext_resource type="Texture2D" uid="uid://causm2y3rcawx" path="res://assets/sprites/Train tile map.png" id="2_k21gg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mv4bn"]
+
+[node name="Item" type="Area2D"]
+script = ExtResource("1_k21gg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-5.9604645e-07, -9)
+scale = Vector2(0.21666668, 0.2625)
+texture = ExtResource("2_k21gg")
+region_enabled = true
+region_rect = Rect2(212.31027, 16.78487, 22.994354, 25.619461)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5.9604645e-08, -9)
+scale = Vector2(0.29166666, 0.34166667)
+shape = SubResource("CircleShape2D_mv4bn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

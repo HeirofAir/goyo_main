@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsush12c6wifv"]
+
+[ext_resource type="Script" uid="uid://bo60btcq2swvm" path="res://assets/scenes/scripts/main.gd" id="1_kpi06"]
+[ext_resource type="PackedScene" uid="uid://df8fv4ssdgx12" path="res://assets/scenes/areas/area1.tscn" id="1_mr7gh"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_kpi06")
+
+[node name="area1" parent="." instance=ExtResource("1_mr7gh")]
+position = Vector2(-5, -616)

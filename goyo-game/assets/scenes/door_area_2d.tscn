@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs36m6davgpgj"]
+
+[ext_resource type="Script" uid="uid://dcrum4fv175xs" path="res://assets/scenes/scripts/door_area_2d.gd" id="1_h6w5b"]
+
+[node name="DoorArea2D" type="Area2D"]
+script = ExtResource("1_h6w5b")
+PlayerPos = Vector2(23, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
