@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://df8fv4ssdgx12"]
+[gd_scene load_steps=17 format=4 uid="uid://df8fv4ssdgx12"]
 
 [ext_resource type="Texture2D" uid="uid://8hgkk1hf8dw1" path="res://assets/sprites/backgrounds/train station background.png" id="1_3af18"]
 [ext_resource type="Texture2D" uid="uid://dmflwaqg8b5av" path="res://assets/sprites/TilemapLatest2.png" id="1_itabd"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://causm2y3rcawx" path="res://assets/sprites/Train tile map.png" id="3_nwnig"]
 [ext_resource type="Script" uid="uid://74bkjdvb8u2" path="res://assets/scenes/scripts/door.gd" id="4_cg0oa"]
 [ext_resource type="Texture2D" uid="uid://coy5aw6565ede" path="res://assets/sprites/Train.png" id="4_ymv8v"]
-[ext_resource type="Script" uid="uid://t7tp060xlkrx" path="res://assets/scenes/scripts/button.gd" id="6_7ombh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x8h2k"]
 texture = ExtResource("1_itabd")
@@ -376,9 +375,6 @@ sources/3 = SubResource("TileSetAtlasSource_vf1o7")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cg0oa"]
 size = Vector2(349.9748, 384)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ombh"]
-size = Vector2(980.501, 835.71313)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5fhy"]
 size = Vector2(10, 24)
 
@@ -459,23 +455,6 @@ position = Vector2(3, -23)
 scale = Vector2(0.09143519, 0.12500001)
 shape = SubResource("RectangleShape2D_cg0oa")
 
-[node name="button" type="Area2D" parent="."]
-position = Vector2(24, 620)
-script = ExtResource("6_7ombh")
-
-[node name="Sprite2D" type="Sprite2D" parent="button"]
-texture_filter = 1
-position = Vector2(10.499999, -4.9999957)
-scale = Vector2(0.63793105, 0.6206896)
-texture = ExtResource("3_nwnig")
-region_enabled = true
-region_rect = Rect2(579.0004, 16.788353, 58.372375, 29.874557)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="button"]
-position = Vector2(10.5, -1)
-scale = Vector2(0.037735812, 0.0119658355)
-shape = SubResource("RectangleShape2D_7ombh")
-
 [node name="player" parent="." instance=ExtResource("2_x8h2k")]
 position = Vector2(72, 611.99994)
 scale = Vector2(1.1, 1.1)
@@ -483,7 +462,7 @@ scale = Vector2(1.1, 1.1)
 [node name="DoorArea2D" parent="." instance=ExtResource("1_q5fhy")]
 position = Vector2(1108, 612)
 ConnectedRoom = "res://assets/scenes/areas/area2.tscn"
-PlayerPos = Vector2(3, -4)
+PlayerPos = Vector2(72, 612)
 new_variable = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea2D"]

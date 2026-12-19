@@ -9,8 +9,7 @@ const JUMP_VELOCITY = -250.0
 func _ready() -> void:
 	add_to_group("player")
 	if RoomChange.Activate:
-		set_deferred("global_position", RoomChange.PlayerPos)
-		RoomChange.new_variable
+		position = RoomChange.PlayerPos
 		if RoomChange.PlayerJumpOnEnter:
 			velocity.y = JUMP_VELOCITY
 		RoomChange.Activate = false

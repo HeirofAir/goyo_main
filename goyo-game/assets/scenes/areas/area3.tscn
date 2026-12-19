@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://b7erdfaikgyd7"]
+[gd_scene load_steps=18 format=4 uid="uid://b7erdfaikgyd7"]
 
 [ext_resource type="Texture2D" uid="uid://dtn2rsd60767e" path="res://assets/sprites/backgrounds/mountains.png" id="1_eavvr"]
 [ext_resource type="Texture2D" uid="uid://causm2y3rcawx" path="res://assets/sprites/Train tile map.png" id="2_2vlls"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://coy5aw6565ede" path="res://assets/sprites/Train.png" id="5_tumwb"]
 [ext_resource type="PackedScene" uid="uid://bsdd3vb1n3kpl" path="res://assets/scenes/item.tscn" id="6_ougf3"]
 [ext_resource type="Script" uid="uid://74bkjdvb8u2" path="res://assets/scenes/scripts/door.gd" id="7_rmhs6"]
-[ext_resource type="Script" uid="uid://t7tp060xlkrx" path="res://assets/scenes/scripts/button.gd" id="8_10s0s"]
 [ext_resource type="PackedScene" uid="uid://bggv1q5irxuao" path="res://assets/scenes/characters/player.tscn" id="9_303r5"]
 [ext_resource type="PackedScene" uid="uid://cs36m6davgpgj" path="res://assets/scenes/door_area_2d.tscn" id="10_ov7oo"]
 [ext_resource type="Script" uid="uid://d1u5r3vfh5q25" path="res://assets/scenes/areas/non_opening_door.gd" id="11_2vlls"]
@@ -393,9 +392,6 @@ sources/3 = SubResource("TileSetAtlasSource_vf1o7")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cg0oa"]
 size = Vector2(349.9748, 344)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ombh"]
-size = Vector2(980.501, 835.71313)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5fhy"]
 size = Vector2(10, 24)
 
@@ -583,23 +579,6 @@ position = Vector2(3, -23)
 scale = Vector2(0.09143519, 0.12500001)
 shape = SubResource("RectangleShape2D_cg0oa")
 
-[node name="button" type="Area2D" parent="."]
-position = Vector2(727, 620)
-script = ExtResource("8_10s0s")
-
-[node name="Sprite2D" type="Sprite2D" parent="button"]
-texture_filter = 1
-position = Vector2(10.499999, -4.9999957)
-scale = Vector2(0.63793105, 0.6206896)
-texture = ExtResource("2_2vlls")
-region_enabled = true
-region_rect = Rect2(579.0004, 16.788353, 58.372375, 29.874557)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="button"]
-position = Vector2(10.5, -1)
-scale = Vector2(0.037735812, 0.0119658355)
-shape = SubResource("RectangleShape2D_7ombh")
-
 [node name="player" parent="." instance=ExtResource("9_303r5")]
 position = Vector2(86, 612)
 scale = Vector2(1.1, 1.1)
@@ -607,7 +586,7 @@ scale = Vector2(1.1, 1.1)
 [node name="DoorArea2D" parent="." instance=ExtResource("10_ov7oo")]
 position = Vector2(1120, 615)
 ConnectedRoom = "res://assets/scenes/areas/area1.tscn"
-PlayerPos = Vector2(3, -4)
+PlayerPos = Vector2(72, 612)
 new_variable = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea2D"]

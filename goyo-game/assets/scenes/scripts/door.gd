@@ -1,31 +1,35 @@
 extends StaticBody2D
-@onready var door: StaticBody2D = $"."
 
-@export var open_distance:= 50
-@export var open_speed:= 200
+@export var open_distance := 50
+@export var open_speed := 200
 
-var is_open:= false
+var is_open := false
 var start_position: Vector2
+var remaining_items := 0
 
 func _ready() -> void:
-	if door:
-		door.start_position = position
-	else:
-		pass
-	
-func open_door():
+	start_position = position
+	var items := get_tree().get_nodes_in_group("items")
+	remaining_items = items.size()
+	for item in items:
+		item.collected.connect(_on_item_collected)
+	if remaining_items == 0:
+		open_door()
+
+func _on_item_collected() -> void:
+	remaining_items -= 1
+	if remaining_items <= 0:
+		open_door()
+
+func open_door() -> void:
 	if is_open:
 		return
 	is_open = true
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	
+func _process(delta: float) -> void:
 	if is_open:
 		position.y = move_toward(
 			position.y,
 			start_position.y - open_distance,
 			open_speed * delta
 		)
-func _on_button_area_entered(area:Area2D) -> void:
-	open_door()
